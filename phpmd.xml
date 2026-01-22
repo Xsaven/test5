@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="GetOrder Customers PHPMD Rules"
+         xmlns="http://pmd.sf.net/ruleset/1.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sf.net/ruleset/1.0.0 http://pmd.sf.net/ruleset_xml_schema.xsd"
+         xsi:noNamespaceSchemaLocation="http://pmd.sf.net/ruleset_xml_schema.xsd">
+
+    <description>PHPMD MAXIMUM STRICTNESS ruleset for GetOrder Customers microservice</description>
+
+    <!-- Exclude paths -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/storage/*</exclude-pattern>
+    <exclude-pattern>*/bootstrap/cache/*</exclude-pattern>
+    <exclude-pattern>*/database/migrations/*</exclude-pattern>
+    <exclude-pattern>*/database/seeders/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+    <exclude-pattern>*/_ide_helper*</exclude-pattern>
+    <exclude-pattern>*.blade.php</exclude-pattern>
+
+    <!-- ============================================== -->
+    <!-- Clean Code Rules (MAXIMUM STRICTNESS)         -->
+    <!-- ============================================== -->
+    <rule ref="rulesets/cleancode.xml">
+        <!-- Laravel uses static calls extensively (facades, eloquent) -->
+        <exclude name="StaticAccess"/>
+        <!-- MissingImport has too many false positives with Laravel -->
+        <exclude name="MissingImport"/>
+        <!-- BooleanArgumentFlag: false positive for DTOs and configuration objects -->
+        <exclude name="BooleanArgumentFlag"/>
+    </rule>
+
+    <!-- ============================================== -->
+    <!-- Code Size Rules (MAXIMUM STRICTNESS)          -->
+    <!-- ============================================== -->
+    <rule ref="rulesets/codesize.xml">
+        <exclude name="ExcessiveParameterList"/>
+        <exclude name="ExcessiveClassLength"/>
+        <exclude name="ExcessiveMethodLength"/>
+        <exclude name="TooManyFields"/>
+        <exclude name="TooManyMethods"/>
+        <exclude name="TooManyPublicMethods"/>
+        <exclude name="ExcessivePublicCount"/>
+        <exclude name="CyclomaticComplexity"/>
+        <exclude name="NPathComplexity"/>
+    </rule>
+
+    <!-- Parameter List: 15 max (DTOs use constructor property promotion) -->
+    <rule ref="rulesets/codesize.xml/ExcessiveParameterList">
+        <properties>
+            <property name="minimum" value="15"/>
+        </properties>
+    </rule>
+
+    <!-- Class Length: 220 lines max (accounts for trait-composed classes) -->
+    <rule ref="rulesets/codesize.xml/ExcessiveClassLength">
+        <properties>
+            <property name="minimum" value="220"/>
+        </properties>
+    </rule>
+
+    <!-- Method Length: 30 lines max (very strict) -->
+    <rule ref="rulesets/codesize.xml/ExcessiveMethodLength">
+        <properties>
+            <property name="minimum" value="30"/>
+        </properties>
+    </rule>
+
+    <!-- Fields: 10 max (strict) -->
+    <rule ref="rulesets/codesize.xml/TooManyFields">
+        <properties>
+            <property name="maxfields" value="10"/>
+        </properties>
+    </rule>
+
+    <!-- Methods: 10 max (strict) -->
+    <rule ref="rulesets/codesize.xml/TooManyMethods">
+        <properties>
+            <property name="maxmethods" value="10"/>
+        </properties>
+    </rule>
+
+    <!-- Public Methods: 8 max (strict) -->
+    <rule ref="rulesets/codesize.xml/TooManyPublicMethods">
+        <properties>
+            <property name="maxmethods" value="8"/>
+        </properties>
+    </rule>
+
+    <!-- Public Count: 10 max (strict) -->
+    <rule ref="rulesets/codesize.xml/ExcessivePublicCount">
+        <properties>
+            <property name="minimum" value="10"/>
+        </properties>
+    </rule>
+
+    <!-- Cyclomatic Complexity: 8 (strict, industry standard is 10) -->
+    <rule ref="rulesets/codesize.xml/CyclomaticComplexity">
+        <properties>
+            <property name="reportLevel" value="8"/>
+        </properties>
+    </rule>
+
+    <!-- NPath Complexity: 100 (strict, default is 200) -->
+    <rule ref="rulesets/codesize.xml/NPathComplexity">
+        <properties>
+            <property name="minimum" value="100"/>
+        </properties>
+    </rule>
+
+    <!-- ============================================== -->
+    <!-- Design Rules (MAXIMUM STRICTNESS)             -->
+    <!-- ============================================== -->
+    <rule ref="rulesets/design.xml">
+        <!-- CouplingBetweenObjects disabled: Laravel architecture naturally has high coupling in controllers/services -->
+        <exclude name="CouplingBetweenObjects"/>
+    </rule>
+
+    <!-- ============================================== -->
+    <!-- Naming Rules (MAXIMUM STRICTNESS)             -->
+    <!-- ============================================== -->
+    <rule ref="rulesets/naming.xml">
+        <!-- Override thresholds below -->
+        <exclude name="ShortVariable"/>
+        <exclude name="LongVariable"/>
+        <exclude name="ShortMethodName"/>
+        <exclude name="LongClassName"/>
+    </rule>
+
+    <!-- Short variable: min 3 chars (allows $id, $db but catches $a, $x) -->
+    <rule ref="rulesets/naming.xml/ShortVariable">
+        <properties>
+            <property name="minimum" value="2"/>
+            <property name="exceptions" value="id,db,i,j,k,e"/>
+        </properties>
+    </rule>
+
+    <!-- Long variable: max 30 chars -->
+    <rule ref="rulesets/naming.xml/LongVariable">
+        <properties>
+            <property name="maximum" value="30"/>
+        </properties>
+    </rule>
+
+    <!-- Short method: min 3 chars (allows up, to, etc) -->
+    <rule ref="rulesets/naming.xml/ShortMethodName">
+        <properties>
+            <property name="minimum" value="2"/>
+            <property name="exceptions" value="up,to,id"/>
+        </properties>
+    </rule>
+
+    <!-- Long class name: max 50 chars -->
+    <rule ref="rulesets/naming.xml/LongClassName">
+        <properties>
+            <property name="maximum" value="50"/>
+        </properties>
+    </rule>
+
+    <!-- ============================================== -->
+    <!-- Unused Code Rules (ALL ENABLED - MAXIMUM)     -->
+    <!-- ============================================== -->
+    <!-- UnusedPrivateField: detects private fields never used -->
+    <rule ref="rulesets/unusedcode.xml/UnusedPrivateField"/>
+
+    <!-- UnusedLocalVariable: detects local vars assigned but never used -->
+    <rule ref="rulesets/unusedcode.xml/UnusedLocalVariable"/>
+
+    <!-- UnusedPrivateMethod: detects private methods never called -->
+    <rule ref="rulesets/unusedcode.xml/UnusedPrivateMethod"/>
+
+    <!-- UnusedFormalParameter: detects method params never used -->
+    <rule ref="rulesets/unusedcode.xml/UnusedFormalParameter"/>
+
+    <!-- ============================================== -->
+    <!-- Controversial Rules (ENABLED for max strict)  -->
+    <!-- ============================================== -->
+    <rule ref="rulesets/controversial.xml">
+        <!-- Superglobals check - Laravel uses Request instead -->
+        <exclude name="Superglobals"/>
+        <!-- CamelCase is enforced by PSR-12 -->
+        <exclude name="CamelCaseClassName"/>
+        <exclude name="CamelCasePropertyName"/>
+        <exclude name="CamelCaseMethodName"/>
+        <exclude name="CamelCaseParameterName"/>
+        <exclude name="CamelCaseVariableName"/>
+    </rule>
+
+</ruleset>

@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+
+parameters:
+    phpVersion: 80200
+
+    paths:
+        - app/
+        - routes/
+        - tests/
+    level: max
+    excludePaths:
+    ignoreErrors:
